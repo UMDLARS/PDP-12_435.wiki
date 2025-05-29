@@ -16,8 +16,8 @@ The diagnostic programs can be loaded either using a LAP6-DIAL diagnostic LINCta
 
 ## Loading LAP6-DIAL
 1. Mount a LAP6-DIAL diagnostic LINCtape on a transport designated Unit 0
-a. Use a `MAINDEC-12-D7An-U0` tape for tests involving the main CPU, MEM, TC12, KW12, VR12, AD (analog-to-digital converter), Relays, and TTY/ASR33.
-b. Use a `MAINDEC-12-xxxx-U0` tape for all other tests
+    - Use a `MAINDEC-12-D7An-U0` tape for tests involving the main CPU, MEM, TC12, KW12, VR12, AD (analog-to-digital converter), Relays, and TTY/ASR33.
+    - Use a `MAINDEC-12-xxxx-U0` tape for all other tests
 2. Set `WRITE ENABLE` and `REMOTE` on tape unit 0.
 3. Turn ANALOG CHANNEL knobs 3 and 7 fully clockwise.
 4. Turn on the VR12 display by turning the BRIGHTNESS knob counterclockwise
@@ -34,18 +34,18 @@ The Load Binary command in LAP6-DIAL can be used to load diagnostic programs:
 1. Enter command mode in LAP6-DIAL by entering CTRL-J with the editor cursor positioned at the start of a new line (as will be the case when first booting). The cursor will move from the editor area down toward the bottom of the screen.
 2. Setup the console switches as required by the diagnostic being tested.
 3. Type `LO TESTNAME,0`, where `TESTNAME` is the file name of the test being loaded, then press Enter/Return.
-a. A directory listing can be printed to the TTY using the `PX` command.
+    - A directory listing can be printed to the TTY using the `PX` command.
 4. LINCtape transport unit 0 will begin moving. Once the diagnostic program has been loaded, it will either immediately begin running or the machine will halt.
 5. If the machine halts, begin execution of the program manually by starting execution at the appropriate start address.
 
 ## Loading Diagnostics Using The BIN or RIM Loader
 The RIM or BIN loader can be used to load diagnostic programs:
 1. Start the RIM or BIN loader.
-a. If using the BIN loader, make sure RSW0 is set.
-b. If able to use the LAP6-DIAL diagnostic LINCtapes, the RIM and BIN loaders are available as binary programs named `RIMLDR` and `BINLDR`, respectively, which may be loaded using the `LO` command.
-c. Otherwise, manually enter and start the RIM loader using the console switches. If the BIN loader is needed, load it using the RIM loader.
+    - If using the BIN loader, make sure RSW0 is set.
+    - If able to use the LAP6-DIAL diagnostic LINCtapes, the RIM and BIN loaders are available as binary programs named `RIMLDR` and `BINLDR`, respectively, which may be loaded using the `LO` command.
+    - Otherwise, manually enter and start the RIM loader using the console switches. If the BIN loader is needed, load it using the RIM loader.
 2. Send the diagnostic program paper tape image through minicom.
-a. Paper tape images for the diagnostic programs are available in our `PDP-12_Tools` repo under `Diagnostics`.
+    - Paper tape images for the diagnostic programs are available in our `PDP-12_Tools` repo under `Diagnostics`.
 3. Setup the console switches as required by the diagnostic being tested.
 4. Press I/O PRESET.
 6. Press the appropriate START switch (START 20 / START 400 / START LS).
