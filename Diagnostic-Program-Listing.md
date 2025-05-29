@@ -50,3 +50,14 @@ The RIM or BIN loader can be used to load diagnostic programs:
 4. Press I/O PRESET.
 6. Press the appropriate START switch (START 20 / START 400 / START LS).
 
+# Diagnostic Order
+This document splits the diagnostic programs into several categories. Each category contains diagnostics that test similar features or form dependency chains. The categories were created based on information present in DEC documentation and “what I thought made sense.” If all of the diagnostics are being run, we suggest running them in order by category:
+1. Basic 8-MODE Diagnostics
+2. Basic LINC-MODE Diagnostics
+3. Misc MEM Diagnostics
+4. Extended MEM Diagnostics
+5. Extra CP/MEM Diagnostics
+6. Any peripheral diagnostics being tested
+
+Additionally, each category’s section will have suggestions on ordering for their individual diagnostics.
+
