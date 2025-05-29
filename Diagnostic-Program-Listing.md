@@ -61,3 +61,37 @@ This document splits the diagnostic programs into several categories. Each categ
 
 Additionally, each category’s section will have suggestions on ordering for their individual diagnostics.
 
+
+# Basic 8-MODE Diagnostics
+This section contains information on the diagnostic programs that test PDP-8 instructions. If performing a full diagnostic run, it is suggested to run each diagnostic in order.
+
+## Instruction Test 1 (`MAINDEC-8I-D01C`)
+This program tests the PDP-8 `AND`, `TAD`, and operate group instructions
+
+Every 128 loops (0.5 seconds) the TTY bell will ring.
+
+Basic Information:
+* Program Product Code:		MAINDEC-8I-D01C-PB
+* Documentation Product Code:	MAINDEC-8I-D01C-D
+* DIAL LINCtape Type:			Basic
+* DIAL LINCtape File Name:		INST1
+* Start Address:				0144
+* Start MODE:				8-MODE
+* Execution Time:			256 Loops/Second
+
+RSW Configuration:
+Must be set to 7777
+
+## Instruction Test 2 (MAINDEC-8I-D02B)
+This program primarily tests the PDP-8 autoindex feature, indirect addressing, and “DCA” instruction. Additionally, it provides supplemental testing for the PDP-8 “AND,” “TAD,” “ISZ,” “JMP,” and “JMS” instructions.
+
+Every 40 loops (8 seconds) the TTY bell will ring.
+
+Basic Information:
+* Program Product Code: MAINDEC-8I-D02B-PB
+* Documentation Product Code: MAINDEC-8I-D02B-D
+* DIAL LINCtape Type:			Basic
+* DIAL LINCtape File Name:		INST2
+* Start Address:				0201
+* Start MODE:				8-MODE
+* Execution Time:			5 Loops/Second
