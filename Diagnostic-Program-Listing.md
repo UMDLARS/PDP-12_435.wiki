@@ -66,13 +66,6 @@ Additionally, each category’s section will have suggestions on ordering for th
 This section contains information on the diagnostic programs that test PDP-8 instructions. If performing a full diagnostic run, it is suggested to run each diagnostic in order.
 
 ## Instruction Test 1 (`MAINDEC-8I-D01C`)
-Instruction Test 1 tests the PDP-8 `AND`, `TAD`, and operate group instructions.
-
-Upon starting, this test will halt at address 0146 (MA=0146; PC=0147); press the `CONT` (continue) console switch to continue running the test.
-Any further halts indicate that an error has been encountered.
-
-Every 128 loops (0.5 seconds), the TTY bell will ring.
-
 Basic Information:
 * Program Product Code:		MAINDEC-8I-D01C-PB
 * Documentation Product Code:	MAINDEC-8I-D01C-D
@@ -82,18 +75,17 @@ Basic Information:
 * Start MODE:				8-MODE
 * Execution Time:			256 Loops/Second
 
+Instruction Test 1 tests the PDP-8 `AND`, `TAD`, and operate group instructions.
+
+Upon starting, this test will halt at address 0146 (MA=0146; PC=0147); press the `CONT` (continue) console switch to continue running the test.
+Any further halts indicate that an error has been encountered.
+
+Every 128 loops (0.5 seconds), the TTY bell will ring.
+
 RSW Configuration:
 Must be set to 7777
 
 ## Instruction Test 2 (MAINDEC-8I-D02B)
-Instruction Test 2 primarily tests the PDP-8 autoindex feature, indirect addressing, and “DCA” instruction.
-Additionally, basic testing for the PDP-8 “AND,” “TAD,” “ISZ,” “JMP,” and “JMS” instructions and PDP-8/I interrupts is provided.
-
-Upon starting, this test will run automatically.
-Any halts indicate that an error has been encountered.
-
-Every 40 loops (~1 second), the TTY bell will ring.
-
 Basic Information:
 * Program Product Code: MAINDEC-8I-D02B-PB
 * Documentation Product Code: MAINDEC-8I-D02B-D
@@ -103,14 +95,15 @@ Basic Information:
 * Start MODE: 8-MODE
 * Execution Time: ~40 Loops/Second (Note: docs state 5 Loops/Second, but this test runs far faster on our machine)
 
+Instruction Test 2 primarily tests the PDP-8 autoindex feature, indirect addressing, and “DCA” instruction.
+Additionally, basic testing for the PDP-8 “AND,” “TAD,” “ISZ,” “JMP,” and “JMS” instructions and PDP-8/I interrupts is provided.
+
+Upon starting, this test will run automatically.
+Any halts indicate that an error has been encountered.
+
+Every 40 loops (~1 second), the TTY bell will ring.
+
 ## PDP-8 Instruction Test - Part 2A (MAINDEC-08-D01A)
- PDP-8 Instruction Test - Part 2A tests the PDP-8 memory reference instructions (`TAD`, `DCA`, etc), operate group instructions (`RAR`, `CMA`, etc), and interrupts.
-
-Upon starting, this test will halt at address 1202 (MA=1202; PC=1203); press the `CONT` (continue) console switch to continue running the test.
-Any further halts indicate that an error has been encountered.
-
-Every loop (16 seconds), "2A" will be printed to the TTY.
-
 Basic Information:
 * Program Product Code: MAINDEC-08-D01A-PB
 * Documentation Product Code: MAINDEC-08-D01A-D
@@ -120,10 +113,26 @@ Basic Information:
 * Start MODE: 8-MODE
 * Execution Time: 16 Seconds/Loop
 
+PDP-8 Instruction Test - Part 2A tests the PDP-8 memory reference instructions (`TAD`, `DCA`, etc), operate group instructions (`RAR`, `CMA`, etc), and interrupts.
+
+Upon starting, this test will halt at address 1202 (MA=1202; PC=1203); press the `CONT` (continue) console switch to continue running the test.
+Any further halts indicate that an error has been encountered.
+
+Every loop (16 seconds), "2A" will be printed to the TTY.
+
 RSW Configuration:
 Must be set to 7777.
 
 ## PDP-8 Instruction Test Part 2B (MAINDEC-08-D02B)
+Basic Information:
+* Program Product Code: MAINDEC-08-D02B-PB
+* Documentation Product Code: MAINDEC-08-D02B-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: INST2B
+* Start Address: 0200 for the `TAD` section or 2000 for the rotate section.
+* Start MODE: 8-MODE
+* Execution Time: 1 Second/Loop for the `TAD` section or 3 Seconds/Loop for the rotate section.
+
 PDP-8 Instruction Test Part 2B tests the PDP-8 `TAD` instruction and rotate instructions (`RAL`, `RTL`, `RAR`, and `RTR`).
 
 This program is split into two sections that test the `TAD` instruction and rotate instructions, respectively.
@@ -134,15 +143,6 @@ If one desires to loop the rotate section on its own, one of the following patch
 * `2133: 4041 -> 5200` (suppress printout)
 * `2147: 5750 -> 5200` (don't suppress printout)
 
-Basic Information:
-* Program Product Code: MAINDEC-08-D02B-PB
-* Documentation Product Code: MAINDEC-08-D02B-D
-* DIAL LINCtape Type: Basic
-* DIAL LINCtape File Name: INST2B
-* Start Address: 0200 for the `TAD` section or 2000 for the rotate section.
-* Start MODE: 8-MODE
-* Execution Time: 1 Second/Loop for the `TAD` section or 3 Seconds/Loop for the rotate section.
-
 RSW Configuration:
 * RSW0: Halt on error.
 * RSW1: Scope loop on error.
@@ -150,6 +150,15 @@ RSW Configuration:
 * RSW3: Upon finishing the `TAD` tests, transition to the rotate tests.
 
 ## Random JMP Test (MAINDEC-08-D04B)
+Basic Information:
+* Program Product Code: MAINDEC-08-D04B-PB
+* Documentation Product Code: MAINDEC-08-D04B-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: RANJMP
+* Start Address: 0200
+* Start MODE: 8-MODE
+* Execution Time: 7200 Tests/Second (NOTE: a bit less on our machine)
+
 Random JMP Test tests the PDP-8 `JMP` instruction using random source (`JUMP FROM` -- where the `JMP` itself is stored) and destination (`JUMP TO` -- where the `JMP` is jumping to) addresses.
 
 Every 72000 loops (~10 seconds), "04" will be printed to the TTY.
@@ -160,21 +169,21 @@ If fixed addresses are being used, assign the following addresses using the cons
 * 0115 = desired `JUMP FROM` address
 * 0116 = desired `JUMP FROM` address - 1.
 
-Basic Information:
-* Program Product Code: MAINDEC-08-D04B-PB
-* Documentation Product Code: MAINDEC-08-D04B-D
-* DIAL LINCtape Type: Basic
-* DIAL LINCtape File Name: RANJMP
-* Start Address: 0200
-* Start MODE: 8-MODE
-* Execution Time: 7200 Tests/Second (NOTE: a bit less on our machine)
-
 RSW Configuration:
 * RSW0: Halt on error.
 * RSW2: Use fixed `JUMP FROM` address.
 * RSW3: Use fixed `JUMP TO` address.
 
 ## Random JMP-JMS Test (MAINDEC-08-D05B)
+Basic Information:
+* Program Product Code: MAINDEC-08-D05B-PB
+* Documentation Product Code: MAINDEC-08-D05B-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: JMPJMS
+* Start Address: 0200
+* Start MODE: 8-MODE
+* Execution Time: 4726 Tests/Second
+
 Random JMP-JMS Test tests the PDP-8 `JMS` instruction using random source (`JUMP FROM` -- where the `JMP` itself is stored) and destination (`JUMP TO` -- where the `JMP` is jumping to) addresses.
 Additionally, `JMP` using a random destination is tested since jumping to a randomly placed `JMS` instruction requires a `JMP` instruction.
 
@@ -184,15 +193,6 @@ This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (se
 If fixed addresses are being used, assign the following addresses using the console switches before beginning the test:
 * 0126 = desired `JUMP TO` address
 * 0130 = desired `JUMP FROM` address
-
-Basic Information:
-* Program Product Code: MAINDEC-08-D05B-PB
-* Documentation Product Code: MAINDEC-08-D05B-D
-* DIAL LINCtape Type: Basic
-* DIAL LINCtape File Name: JMPJMS
-* Start Address: 0200
-* Start MODE: 8-MODE
-* Execution Time: 4726 Tests/Second
 
 RSW Configuration:
 * RSW0: Halt on error.
