@@ -154,7 +154,8 @@ Random JMP Test tests the PDP-8 `JMP` instruction using random source (`JUMP FRO
 
 Every 72000 loops (~10 seconds), "04" will be printed to the TTY.
 
-This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration). If fixed addresses are being used, assign the following addresses using the console switches before beginning the test:
+This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration).
+If fixed addresses are being used, assign the following addresses using the console switches before beginning the test:
 * 0114 = desired `JUMP TO` address
 * 0115 = desired `JUMP FROM` address
 * 0116 = desired `JUMP FROM` address - 1.
@@ -167,6 +168,31 @@ Basic Information:
 * Start Address: 0200
 * Start MODE: 8-MODE
 * Execution Time: 7200 Tests/Second (NOTE: a bit less on our machine)
+
+RSW Configuration:
+* RSW0: Halt on error.
+* RSW2: Use fixed `JUMP FROM` address.
+* RSW3: Use fixed `JUMP TO` address.
+
+## Random JMP-JMS Test (MAINDEC-08-D05B)
+Random JMP-JMS Test tests the PDP-8 `JMS` instruction using random source (`JUMP FROM` -- where the `JMP` itself is stored) and destination (`JUMP TO` -- where the `JMP` is jumping to) addresses.
+Additionally, `JMP` using a random destination is tested since jumping to a randomly placed `JMS` instruction requires a `JMP` instruction.
+
+Every 61000 loops (~14 seconds), "05" will be printed to the TTY.
+
+This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration).
+If fixed addresses are being used, assign the following addresses using the console switches before beginning the test:
+* 0126 = desired `JUMP TO` address
+* 0130 = desired `JUMP FROM` address
+
+Basic Information:
+* Program Product Code: MAINDEC-08-D05B-PB
+* Documentation Product Code: MAINDEC-08-D05B-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: JMPJMS
+* Start Address: 0200
+* Start MODE: 8-MODE
+* Execution Time: 4726 Tests/Second
 
 RSW Configuration:
 * RSW0: Halt on error.
