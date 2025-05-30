@@ -81,6 +81,7 @@ Upon starting, this test will halt at address 0146 (MA=0146; PC=0147); press the
 Any further halts indicate that an error has been encountered.
 
 Every 128 loops (0.5 seconds), the TTY bell will ring.
+The TTY bell will ring every 128 loops (~0.5 seconds).
 
 RSW Configuration:
 Must be set to 7777.
@@ -101,7 +102,7 @@ Additionally, basic testing for the PDP-8 “AND,” “TAD,” “ISZ,” “JM
 Upon starting, this test will run automatically.
 Any halts indicate that an error has been encountered.
 
-Every 40 loops (~1 second), the TTY bell will ring.
+The TTY bell will ring every 40 loops (~1 second).
 
 ## PDP-8 Instruction Test - Part 2A (MAINDEC-08-D01A)
 Basic Information:
@@ -118,7 +119,7 @@ PDP-8 Instruction Test - Part 2A tests the PDP-8 memory reference instructions (
 Upon starting, this test will halt at address 1202 (MA=1202; PC=1203); press the `CONT` (continue) console switch to continue running the test.
 Any further halts indicate that an error has been encountered.
 
-Every loop (16 seconds), "2A" will be printed to the TTY.
+"2A" will be printed on the TTY every loop (16 seconds).
 
 RSW Configuration:
 Must be set to 7777.
@@ -161,7 +162,7 @@ Basic Information:
 
 Random JMP Test tests the PDP-8 `JMP` instruction using random source (`JUMP FROM` -- where the `JMP` itself is stored) and destination (`JUMP TO` -- where the `JMP` is jumping to) addresses.
 
-Every 72000 loops (~10 seconds), "04" will be printed to the TTY.
+"04" will be printed on the TTY every 72000 loops (~10 seconds).
 
 This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration).
 If fixed addresses are being used, assign the following addresses before starting this test:
@@ -187,7 +188,7 @@ Basic Information:
 Random JMP-JMS Test tests the PDP-8 `JMS` instruction using random source (`JUMP FROM` -- where the `JMP` itself is stored) and destination (`JUMP TO` -- where the `JMP` is jumping to) addresses.
 Additionally, `JMP` using a random destination is tested since jumping to a randomly placed `JMS` instruction requires a `JMP` instruction.
 
-Every 61000 loops (~14 seconds), "05" will be printed to the TTY.
+"05" will be printed on the TTY every 61000 loops (~14 seconds).
 
 This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration).
 If fixed addresses are being used, assign the following addresses before starting this test:
@@ -213,7 +214,7 @@ Random ISZ Test tests the `ISZ` instruction.
 In part 1, an `ISZ` is placed at a random location (`FROM`) and accesses a random location (`TO`) that contain a random value (`OPERAND`); part 2 uses fixed addresses and values to test almost every possible combination of `TO`, `FROM`, and `OPERAND` and may take _days_ to complete.
 By default, part 1 will executed; part 2 can be executed by setting RSW11 (see RSW configuration). 
 
-Every 32000 ISZ operations (~3 seconds with RSW9=0; ~10 seconds with RSW9=1), "07" will be printed to the TTY.
+"07" will be printed on the TTY every 32000 ISZ operations (~3 seconds with RSW9=0; ~10 seconds with RSW9=1).
 
 By default, this test will repeatedly test each generated `ISZ` until it skips (overflows its target), which is more thorough, but can take a long time.
 This test can be configured to instead only test generated `ISZ` a single time before moving on by setting RSW9 (see RSW configuration).
@@ -248,10 +249,10 @@ Basic Information:
 
 Instruction Test Part 1 tests all LINC-mode instructions excluding those related to I/O (relays, display, analog channels, LINCTape).
 
-Upon starting, this test will halt at address 4022 (MA=4022; PC=4023); press the `CONT` (continue) console switch to continue running the test.
+Upon starting, this test will halt at address 4022 (MA=4022; PC=4023) and AC will be 0000 (if it is not, there is a hardware fault); press the `CONT` (continue) console switch to continue running the test.
 Any further halts indicate that an error has been encountered.
 
-Every 4096 loops (~8 seconds), the TTY bell will ring.
+The TTY bell will ring ever 4096 loops (~8 seconds)
 
 LSW Configuration: 
 Must be set to 7777
@@ -261,3 +262,28 @@ Must be set to 7777
 
 SENSE Configuration:
 Must be set to 77
+
+## PDP-12 CP Test 2 (Skip and Data Handling) (MAINDEC-12-D0AB)
+Basic Information:
+* Program Product Code: MAINDEC-12-D0AB-PB
+* Documentation Product Code: MAINDEC-12-D0AB-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: CPTST2
+* Start Address: START 20
+* Start MODE: L-MODE
+* Execution Time: 512 Loops/Second
+
+NOTE: Our copy of the docs for this test is missing the first page.
+
+PDP-12 CP Test 2 tests skip instructions and instructions which transfer data between locations (e.g., memory->AC, AC->MQ, AC->memory, etc).
+
+The full list of instructions tested is: SKP, SNS, APO, AZE, LZE, SAE, ROL, ROR, QLZ, BCL, BSE, BCO, ADA, SET, SCR, LDH, STA, ADM, XSK, STH, SRO, SHD, LAM, COM, STC
+
+Upon starting, this test will halt at address 0022 (MA=0022; PC=0023) and AC will be 0000 (if it is not, there is a hardware fault); press the `CONT` (continue) console switch to continue running the test.
+This test will halt a second time at address 0026 (MA=0026; PC=0027) and AC will be 7777 (if it is not, there is a hardware fault); press the `CONT` console switch again to continue running the test.
+Any further halts indicate that an error has been encountered.
+
+The TTY bell will ring every ~26 seconds.
+
+SENSE Configuration:
+* Must be set to 77 -- while the test is running, unset then reset each switch one at time, the test should halt each time a switch is unset.
