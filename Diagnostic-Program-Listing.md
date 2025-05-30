@@ -83,7 +83,7 @@ Any further halts indicate that an error has been encountered.
 Every 128 loops (0.5 seconds), the TTY bell will ring.
 
 RSW Configuration:
-Must be set to 7777
+Must be set to 7777.
 
 ## Instruction Test 2 (MAINDEC-8I-D02B)
 Basic Information:
@@ -207,11 +207,13 @@ Basic Information:
 * DIAL LINCtape File Name: RANISZ
 * Start Address: 0037
 * Start MODE: 8-MODE
-* Execution Time: 4726 Tests/Second
+* Execution Time: 11000 ISZ Operations/Second with RSW9 unset; 3500 with RSW9 set.
 
 Random ISZ Test tests the `ISZ` instruction.
 In part 1, an `ISZ` is placed at a random location (`FROM`) and accesses a random location (`TO`) that contain a random value (`OPERAND`); part 2 uses fixed addresses and values to test almost every possible combination of `TO`, `FROM`, and `OPERAND` and may take _days_ to complete.
 By default, part 1 will executed; part 2 can be executed by setting RSW11 (see RSW configuration). 
+
+Every 32000 ISZ operations (~3 seconds with RSW9=0; ~10 seconds with RSW9=1), "07" will be printed to the TTY.
 
 By default, this test will repeatedly test each generated `ISZ` until it skips (overflows its target), which is more thorough, but can take a long time.
 This test can be configured to instead only test generated `ISZ` a single time before moving on by setting RSW9 (see RSW configuration).
@@ -230,3 +232,32 @@ RSW Configuration:
 * RSW5: Use fixed `OPERAND` value.
 * RSW9: Test each `ISZ` only once.
 * RSW11: Perform part 2.
+
+# Basic L-MODE Diagnostics
+This section contains information on the diagnostic programs that test LINC instructions. If performing a full diagnostic run, it is suggested to run each diagnostic in order.
+
+## Instruction Test Part 1 (MAINDEC-12-D0BA)
+Basic Information:
+* Program Product Code: MAINDEC-12-D0BA-PB
+* Documentation Product Code: MAINDEC-12-D0BA-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: CPTST1
+* Start Address: START 20
+* Start MODE: L-MODE
+* Execution Time: 512 Loops/Second
+
+Instruction Test Part 1 tests all LINC-mode instructions excluding those related to I/O (relays, display, analog channels, LINCTape).
+
+Upon starting, this test will halt at address 4022 (MA=4022; PC=4023); press the `CONT` (continue) console switch to continue running the test.
+Any further halts indicate that an error has been encountered.
+
+Every 4096 loops (~8 seconds), the TTY bell will ring.
+
+LSW Configuration: 
+Must be set to 7777
+
+RSW Configuration:
+Must be set to 7777
+
+SENSE Configuration:
+Must be set to 77
