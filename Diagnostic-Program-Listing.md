@@ -164,7 +164,7 @@ Random JMP Test tests the PDP-8 `JMP` instruction using random source (`JUMP FRO
 Every 72000 loops (~10 seconds), "04" will be printed to the TTY.
 
 This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration).
-If fixed addresses are being used, assign the following addresses using the console switches before beginning the test:
+If fixed addresses are being used, assign the following addresses before starting this test:
 * 0114 = desired `JUMP TO` address
 * 0115 = desired `JUMP FROM` address
 * 0116 = desired `JUMP FROM` address - 1.
@@ -190,7 +190,7 @@ Additionally, `JMP` using a random destination is tested since jumping to a rand
 Every 61000 loops (~14 seconds), "05" will be printed to the TTY.
 
 This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration).
-If fixed addresses are being used, assign the following addresses using the console switches before beginning the test:
+If fixed addresses are being used, assign the following addresses before starting this test:
 * 0126 = desired `JUMP TO` address
 * 0130 = desired `JUMP FROM` address
 
@@ -198,3 +198,35 @@ RSW Configuration:
 * RSW0: Halt on error.
 * RSW2: Use fixed `JUMP FROM` address.
 * RSW3: Use fixed `JUMP TO` address.
+
+## Random ISZ Test (MAINDEC-08-D07B)
+Basic Information:
+* Program Product Code: MAINDEC-08-D07B-PB
+* Documentation Product Code: MAINDEC-08-D07B-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: RANISZ
+* Start Address: 0037
+* Start MODE: 8-MODE
+* Execution Time: 4726 Tests/Second
+
+Random ISZ Test tests the `ISZ` instruction.
+In part 1, an `ISZ` is placed at a random location (`FROM`) and accesses a random location (`TO`) that contain a random value (`OPERAND`); part 2 uses fixed addresses and values to test almost every possible combination of `TO`, `FROM`, and `OPERAND` and may take _days_ to complete.
+By default, part 1 will executed; part 2 can be executed by setting RSW11 (see RSW configuration). 
+
+By default, this test will repeatedly test each generated `ISZ` until it skips (overflows its target), which is more thorough, but can take a long time.
+This test can be configured to instead only test generated `ISZ` a single time before moving on by setting RSW9 (see RSW configuration).
+
+Part 1 can be configured to use fixed `TO` and `FROM` addresses and `OPERAND` value (see RSW configuration).
+If fixed values are being used, assign the following addresses before starting this test:
+* 0020 = desired `TO` address
+* 0002 = desired `FROM` address
+* 0021 = desired `OPERAND` value
+
+RSW Configuration:
+* RSW0: Halt on error.
+* RSW1: Suppress TTY error printouts.
+* RSW3: Use fixed `FROM` address.
+* RSW4: Use fixed `TO` address.
+* RSW5: Use fixed `OPERAND` value.
+* RSW9: Test each `ISZ` only once.
+* RSW11: Perform part 2.
