@@ -123,7 +123,7 @@ Basic Information:
 RSW Configuration:
 Must be set to 7777.
 
-# PDP-8 Instruction Test Part 2B (MAINDEC-08-D02B)
+## PDP-8 Instruction Test Part 2B (MAINDEC-08-D02B)
 PDP-8 Instruction Test Part 2B tests the PDP-8 `TAD` instruction and rotate instructions (`RAL`, `RTL`, `RAR`, and `RTR`).
 
 This program is split into two sections that test the `TAD` instruction and rotate instructions, respectively.
@@ -148,3 +148,27 @@ RSW Configuration:
 * RSW1: Scope loop on error.
 * RSW2: Print a message to the TTY on error.
 * RSW3: Upon finishing the `TAD` tests, transition to the rotate tests.
+
+## Random JMP Test (MAINDEC-08-D04B)
+Random JMP Test tests the PDP-8 `JMP` instruction using random source (`JUMP FROM` -- where the `JMP` itself is stored) and destination (`JUMP TO` -- where the `JMP` is jumping to) addresses.
+
+Every 72000 loops (~10 seconds), "04" will be printed to the TTY.
+
+This test can be configured to use fixed `JUMP TO` and `JUMP FROM` addresses (see RSW configuration). If fixed addresses are being used, assign the following addresses using the console switches before beginning the test:
+* 0114 = desired `JUMP TO` address
+* 0115 = desired `JUMP FROM` address
+* 0116 = desired `JUMP FROM` address - 1.
+
+Basic Information:
+* Program Product Code: MAINDEC-08-D04B-PB
+* Documentation Product Code: MAINDEC-08-D04B-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: RANJMP
+* Start Address: 0200
+* Start MODE: 8-MODE
+* Execution Time: 7200 Tests/Second (NOTE: a bit less on our machine)
+
+RSW Configuration:
+* RSW0: Halt on error.
+* RSW2: Use fixed `JUMP FROM` address.
+* RSW3: Use fixed `JUMP TO` address.
