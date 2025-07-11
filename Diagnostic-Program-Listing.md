@@ -308,10 +308,16 @@ The TTY bell will ring upon the completion of a loop (every ~10 seconds).
 #### RSW Configuration
 * RSW5: Unset for a PDP-12A system; set for a PDP-12B or PDP-12C. UMD's PDP-12 is a PDP-12A.
 
-### Basic PDP-8, 8/I Memory Checkerboard
+## Single-Field Memory Tests
+This section contains information on the single-field/4K memory diagnostics.
+These tests assume that all other PDP-8 logic is working fine and don't need to be run in any particular order.
+
+
+
+### Basic PDP-8, 8/I Memory Checkerboard (MAINDEC-08-D1Ln)
 #### Basic Information
-* Program Product Code: MAINDEC-08-D1L1-PB (low) and MAINDEC-08-D1L2-PB (high)
-* Documentation Product Code: MAINDEC-08-D1L0-PB
+* Program Product Code: MAINDEC-08-D1L1-PM (low) and MAINDEC-08-D1L2-PM (high)
+* Documentation Product Code: MAINDEC-08-D1L0-D
 * DIAL LINCtape Type: Basic
 * DIAL LINCtape File Name: CBL (low) and CBH (high)
 * Start Address: 0005 (low) or 7430 (high)
@@ -319,13 +325,15 @@ The TTY bell will ring upon the completion of a loop (every ~10 seconds).
 * Execution Time: 3 Seconds/Loop
 
 The Memory Checkerboard test tests for core memory failures by writing a pattern to all tested locations then repeatedly reading each location back, complementing its value, and writing it back.
-If values read back are not as expected, the test halts, indicating a failure..
+If values read back are not as expected, the test halts and produces an error printout, indicating a failure.
 
 This test comes in two variants:
 * A "low" variant that  resides in lower core and tests all higher locations
 * A "high" variant that resides in upper core and tests all lower location.
+The final memory page containing the loaders or core resident routines is not tested by either variant.
 
 There is no indicator of loop completion, but each loop lasts about 3 seconds.
+On completion of a loop there were be a brief deviation in activity on the console lights and brief louder buzz will be produced by the speaker.
 
 #### RSW Configuration:
 The right switches are used to configure what pattern is used.
@@ -334,3 +342,145 @@ There are four supported patterns:
 * RSW=0101 for standard PDP-8/I cores
 * RSW=0000 and RSW=0001 for non-standard configurations.
 RSW=0101 should be used for the PDP-12
+
+### Memory Address Test (MAINDEC-08-D1Bn)
+#### Basic Information
+* Program Product Code: MAINDEC-08-D1B1-PM (low) and MAINDEC-08-D1B2-PM (high)
+* Documentation Product Code: MAINDEC-08-D1B0-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: ADDRSLO (low) and ADDRSHI (high)
+* Start Address: 0004 (low) or 7400 (high)
+* Start MODE: 8-MODE
+* Execution Time: 3.5 Seconds/Loop
+
+The Memory Address Test tests memory addressing by writing each location's address to itself then reading back the value and checking for correctness.
+If the correct value (the location's address) is not read, the test will produce an error printout (and optionally halt).
+
+This test comes in two variants:
+* A "low" variant that  resides in lower core and tests all higher locations
+* A "high" variant that resides in upper core and tests all lower location.
+The final memory page containing the loaders or core resident routines is not tested by either variant.
+
+"11" will be printed to the TTY every 96 loops (~28 seconds).
+
+#### RSW Configuration
+* RSW0: Halt on error
+
+### PDP-8 Memory Power On/Off Test
+#### Basic Information
+* Program Product Code: MAINDEC-08-D1AC-PB
+* Documentation Product Code: MAINDEC-08-D1AC-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: ONOFF
+* Start Address: 0014 and 0001 (see instruction below)
+* Start MODE: 8-MODE
+* Execution Time: 1 Millisecond/Loop
+
+PDP-8 Memory Power On/Off Test tests whether a system's core memory retains its contents after a power loss.
+
+This test should first be started at address 0014 and will halt at address 0042.
+The test may then be started again, but this time at address 0001, and should loop into eternity.
+If it does halt after starting at address 0001 at this point, something is not functioning correctly.
+While this loop is running, power off the PDP-12 then turn it back on and restart the test at address 0001 again.
+The test should, once again, loop into eternity.
+If it does not and halts, some memory contents were lost as a result of turning the machine off.
+
+NOTE: For UMD's PDP-12, this will always fail if run on the 24K memory expansion, as it uses some form of volatile memory that doesn't hold its contents when power is cut.
+
+## Extended Memory Tests
+This section includes information on extended memory tests.
+These tests assume that other logic is functioning correctly, and, of course, that extended memory is installed.
+It's also probably a good idea to run the basic/4K memory tests prior to running these as well.
+
+### PDP-8, 8I, 8S Extended Memory Control
+#### Basic Information
+* Program Product Code: MAINDEC-08-D1GD-PB
+* Documentation Product Code: MAINDEC-08-D1GD-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: EXTMC
+* Start Address: 0200
+* Start MODE: 8-MODE
+* Execution Time: "it depends" (5.5 Minutes/Loop if testing 32K)
+
+The Extended Memory Control test tests whether a system's extended memory control logic is functioning.
+This includes testing whether the field switching instructions function, whether the extended fields are accessible, whether autoindexing functions in all fields, and whether interrupts function as intended.
+
+The test will loop forever until an error occurs, at which an error printout will be produced and the machine will halt.
+
+The TTY bell will ring after each loop completion.
+
+#### Change Order
+The following modifications must be made to fix a bug in the interrupt inhibit test's error detection:
+* 1305: 5312 -> 5010
+* 1313: 5307 -> 5005
+TODO: Integrate this in our test tooling
+
+#### RSW Configuration
+* RSW8=1 for PDP-8/I (and PDP-12); =0 otherwise
+* RSW9-11: Number of extended memory fields, must be set to the number of extra fields physically installed, otherwise the test will fail.
+For UMD's PDP-12, RSW must be set to 0017.
+
+### PDP-8, 8/I Extended Memory Checkerboard (MAINDEC-08-D1EB)
+#### Basic Information
+* Program Product Code: MAINDEC-08-D1EB-PB
+* Documentation Product Code: MAINDEC-08-D1EB-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: EXTCB
+* Start Address: 0200, 207 for restart
+* Start MODE: 8-MODE
+* Execution Time: "it depends" (30 seconds to 30 minutes, literally)
+
+TODO: Newer version D1EC
+
+The Extended Memory Checkerboard test is similar to the previous Memory Checkerboard test; it writes a pattern to all locations in memory, reads each word back and complements them, writes the complemented word back 31 times.
+If a word doesn't read back as expected, the test will produce an error printout.
+There are four separate tests/patterns that this test will use (which are tested can be controlled by RSW).
+
+Upon starting the test, a prompt will be printed to the TTY asking the user for the range of memory fields to be tested.
+The test expects a response of format `MIN,MAX` or `MAX,MIN`, which `MIN` is the lowest memory field to be tested and `MAX` is highest field to be tested, inclusive.
+The field numbers range from 0 to 7, as usual.
+E.g., entering `0,3` or `3,0` would result in memory fields 0, 1, 2, and 3 being tested.
+A single fields can be tested by entering the same value for `MIN` and `MAX`, e.g., entering `3,3` would test only memory field 3.
+The range may include the field containing the program (the program will automatically relocate itself as needed), but the field containing the program cannot be the _only_ field being tested.
+Once the field range has been entered, hit Enter/Return.
+You will now be prompted to setup the SR ("SETUP SR," this the RSW on a PDP-12).
+After setting RSW as desired, hit Enter/Return again to begin the test.
+
+Test runtime will depend on your requirements and configuration.
+Performing a complete run on a 32K system where all tests are run 8 times, with each run executing the program out of some field and testing every other field, will take about 30 minutes.
+Testing just a single field will take about 30 seconds.
+
+#### RSW Configuration
+* RSW0: Halt on error
+* RSW1: Inhibit error printout
+* RSW2: TTY bell on error
+* RSW3-6: Enable test 1 to 4 (all zero also enables all tests)
+* RSW7: Inhibit program relocation
+
+### Extended Memory Control (PDP-12) (MAINDEC-12-D1AC)
+#### Basic Information
+* Program Product Code: MAINDEC-12-D1AC-PB
+* Documentation Product Code: MAINDEC-12-D1AC-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: EXTMC12
+* Start Address: START 20
+* Start MODE: 8-MODE
+* Execution Time: "it depends" (~1.5 minutes on UMD's PDP-12 w/ 32K of core)
+
+The Extended Memory Control (PDP-12) test tests extended memory field controls, access to extended fields, execution in extended fields, auto-indexing in extended fields, interrupt trapping, and non-existent memory handling.
+
+Upon starting the test, it will being running automatically.
+Any halts indicate a failure has occurred.
+
+A TTY printout containing the current number of passed looped will plus a bell ring will be produced after each completed loop (ever ~1.5 minutes).
+
+#### RSW Configuration
+* RSW0: Suppress error halt
+* RSW1: Suppress error prinout
+* RSW2: Scope loop on failing test
+* RSW3: Scope loop on non-failing test
+* RSW5: Inhibit TTY bell
+* RSW6: Inhibit pass counter
+* RSW8-11: The number of extra 4K fields installed (must be at least one and equal to the number of physical fields installed)
+RSW8-11 must be 111 (7) on UMD's PDP-12.
+
