@@ -66,7 +66,7 @@ Additionally, each category’s section will have suggestions on ordering for th
 This section contains information on the diagnostic programs that test PDP-8 instructions. If performing a full diagnostic run, it is suggested to run each diagnostic in order.
 
 ## Instruction Test 1 (`MAINDEC-8I-D01C`)
-Basic Information:
+#### Basic Information
 * Program Product Code:		MAINDEC-8I-D01C-PB
 * Documentation Product Code:	MAINDEC-8I-D01C-D
 * DIAL LINCtape Type:			Basic
@@ -83,11 +83,11 @@ Any further halts indicate that an error has been encountered.
 Every 128 loops (0.5 seconds), the TTY bell will ring.
 The TTY bell will ring every 128 loops (~0.5 seconds).
 
-RSW Configuration:
+#### RSW Configuration
 Must be set to 7777.
 
 ## Instruction Test 2 (MAINDEC-8I-D02B)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-8I-D02B-PB
 * Documentation Product Code: MAINDEC-8I-D02B-D
 * DIAL LINCtape Type: Basic
@@ -105,7 +105,7 @@ Any halts indicate that an error has been encountered.
 The TTY bell will ring every 40 loops (~1 second).
 
 ## PDP-8 Instruction Test - Part 2A (MAINDEC-08-D01A)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-08-D01A-PB
 * Documentation Product Code: MAINDEC-08-D01A-D
 * DIAL LINCtape Type: Basic
@@ -121,11 +121,11 @@ Any further halts indicate that an error has been encountered.
 
 "2A" will be printed on the TTY every loop (16 seconds).
 
-RSW Configuration:
+#### RSW Configuration
 Must be set to 7777.
 
 ## PDP-8 Instruction Test Part 2B (MAINDEC-08-D02B)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-08-D02B-PB
 * Documentation Product Code: MAINDEC-08-D02B-D
 * DIAL LINCtape Type: Basic
@@ -144,14 +144,14 @@ If one desires to loop the rotate section on its own, one of the following patch
 * `2133: 4041 -> 5200` (suppress printout)
 * `2147: 5750 -> 5200` (don't suppress printout)
 
-RSW Configuration:
+#### RSW Configuration
 * RSW0: Halt on error.
 * RSW1: Scope loop on error.
 * RSW2: Print a message to the TTY on error.
 * RSW3: Upon finishing the `TAD` tests, transition to the rotate tests.
 
 ## Random JMP Test (MAINDEC-08-D04B)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-08-D04B-PB
 * Documentation Product Code: MAINDEC-08-D04B-D
 * DIAL LINCtape Type: Basic
@@ -170,13 +170,13 @@ If fixed addresses are being used, assign the following addresses before startin
 * 0115 = desired `JUMP FROM` address
 * 0116 = desired `JUMP FROM` address - 1.
 
-RSW Configuration:
+#### RSW Configuration
 * RSW0: Halt on error.
 * RSW2: Use fixed `JUMP FROM` address.
 * RSW3: Use fixed `JUMP TO` address.
 
 ## Random JMP-JMS Test (MAINDEC-08-D05B)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-08-D05B-PB
 * Documentation Product Code: MAINDEC-08-D05B-D
 * DIAL LINCtape Type: Basic
@@ -195,13 +195,13 @@ If fixed addresses are being used, assign the following addresses before startin
 * 0126 = desired `JUMP TO` address
 * 0130 = desired `JUMP FROM` address
 
-RSW Configuration:
+#### RSW Configuration
 * RSW0: Halt on error.
 * RSW2: Use fixed `JUMP FROM` address.
 * RSW3: Use fixed `JUMP TO` address.
 
 ## Random ISZ Test (MAINDEC-08-D07B)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-08-D07B-PB
 * Documentation Product Code: MAINDEC-08-D07B-D
 * DIAL LINCtape Type: Basic
@@ -225,7 +225,7 @@ If fixed values are being used, assign the following addresses before starting t
 * 0002 = desired `FROM` address
 * 0021 = desired `OPERAND` value
 
-RSW Configuration:
+#### RSW Configuration
 * RSW0: Halt on error.
 * RSW1: Suppress TTY error printouts.
 * RSW3: Use fixed `FROM` address.
@@ -238,7 +238,7 @@ RSW Configuration:
 This section contains information on the diagnostic programs that test LINC instructions. If performing a full diagnostic run, it is suggested to run each diagnostic in order.
 
 ## Instruction Test Part 1 (MAINDEC-12-D0BA)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-12-D0BA-PB
 * Documentation Product Code: MAINDEC-12-D0BA-D
 * DIAL LINCtape Type: Basic
@@ -254,17 +254,17 @@ Any further halts indicate that an error has been encountered.
 
 The TTY bell will ring ever 4096 loops (~8 seconds)
 
-LSW Configuration: 
+#### LSW Configuration:
 Must be set to 7777
 
-RSW Configuration:
+#### RSW Configuration
 Must be set to 7777
 
-SENSE Configuration:
+#### SENSE Configuration
 Must be set to 77
 
 ## PDP-12 CP Test 2 (Skip and Data Handling) (MAINDEC-12-D0AB)
-Basic Information:
+#### Basic Information
 * Program Product Code: MAINDEC-12-D0AB-PB
 * Documentation Product Code: MAINDEC-12-D0AB-D
 * DIAL LINCtape Type: Basic
@@ -285,5 +285,50 @@ Any further halts indicate that an error has been encountered.
 
 The TTY bell will ring every ~26 seconds.
 
-SENSE Configuration:
+#### SENSE Configuration
 * Must be set to 77 -- while the test is running, unset then reset each switch one at time, the test should halt each time a switch is unset.
+
+### PDP-12 CP Test III (MAINDEC-12-D0CB)
+#### Basic Information
+* Program Product Code: MAINDEC-12-D0CB-PB
+* Documentation Product Code: MAINDEC-12-D0CB-D
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: CPTST3
+* Start Address: START 400
+* Start MODE: 8-MODE
+* Execution Time: 10 Seconds/Loop
+
+PDP-12 CP Test III tests the LINC-mode field switching instructions (`LIF` and `LDF`), the `DJR`, `MUL`, and `ESF` (special functions) instructions, and the interrupt inhibit feature.
+
+Upon starting, the test will automatically begin.
+Any halts after starting indicate an error has occurred.
+
+The TTY bell will ring upon the completion of a loop (every ~10 seconds).
+
+#### RSW Configuration
+* RSW5: Unset for a PDP-12A system; set for a PDP-12B or PDP-12C. UMD's PDP-12 is a PDP-12A.
+
+### Basic PDP-8, 8/I Memory Checkerboard
+#### Basic Information
+* Program Product Code: MAINDEC-08-D1L1-PB (low) and MAINDEC-08-D1L2-PB (high)
+* Documentation Product Code: MAINDEC-08-D1L0-PB
+* DIAL LINCtape Type: Basic
+* DIAL LINCtape File Name: CBL (low) and CBH (high)
+* Start Address: 0005 (low) or 7430 (high)
+* Start MODE: 8-MODE
+* Execution Time: 3 Seconds/Loop
+
+The Memory Checkerboard test tests for core memory failures by writing a pattern to all tested locations then repeatedly reading each location back, complementing its value, and writing it back.
+If values read back are not as expected, the test halts, indicating a failure..
+
+This test comes in two variants:
+* A "low" variant that  resides in lower core and tests all higher locations
+* A "high" variant that resides in upper core and tests all lower location.
+
+#### RSW Configuration:
+The right switches are used to configure what pattern is used.
+There are four supported patterns:
+* RSW=0100 for standard PDP-8 cores
+* RSW=0101 for standard PDP-8/I cores
+* RSW=0000 and RSW=0001 for non-standard configurations.
+RSW=0101 should be used for the PDP-12
