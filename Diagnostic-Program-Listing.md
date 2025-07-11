@@ -418,6 +418,7 @@ TODO: Integrate this in our test tooling
 #### RSW Configuration
 * RSW8=1 for PDP-8/I (and PDP-12); =0 otherwise
 * RSW9-11: Number of extended memory fields, must be set to the number of extra fields physically installed, otherwise the test will fail.
+
 For UMD's PDP-12, RSW must be set to 0017.
 
 ### PDP-8, 8/I Extended Memory Checkerboard (MAINDEC-08-D1EB)
@@ -482,5 +483,6 @@ A TTY printout containing the current number of passed looped will plus a bell r
 * RSW5: Inhibit TTY bell
 * RSW6: Inhibit pass counter
 * RSW8-11: The number of extra 4K fields installed (must be at least one and equal to the number of physical fields installed)
+
 RSW8-11 must be 111 (7) on UMD's PDP-12.
 
