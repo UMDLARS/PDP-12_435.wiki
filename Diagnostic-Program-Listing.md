@@ -140,6 +140,7 @@ This program is split into two sections that test the `TAD` instruction and rota
 By default, the `TAD` section will loop forever; the rotate section will automatically transition to the `TAD` section on completion.
 RSW3 can be set to have the `TAD` section to transition to the rotate section on completion; both sections will loop back into each other.
 
+### Loop Rotate Section Patch
 If one desires to loop the rotate section on its own, one of the following patches may be applied to this program (either using the console switches after loading this program or by modifying this program's binary):
 * `2133: 4041 -> 5200` (suppress printout)
 * `2147: 5750 -> 5200` (don't suppress printout)
