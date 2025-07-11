@@ -325,6 +325,8 @@ This test comes in two variants:
 * A "low" variant that  resides in lower core and tests all higher locations
 * A "high" variant that resides in upper core and tests all lower location.
 
+There is no indicator of loop completion, but each loop lasts about 3 seconds.
+
 #### RSW Configuration:
 The right switches are used to configure what pattern is used.
 There are four supported patterns:
